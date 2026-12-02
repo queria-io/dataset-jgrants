@@ -82,7 +82,11 @@ select
     r.subsidy_id,
     n.round_id is not null as is_national,
     coalesce(p.prefecture_codes, []) as prefecture_codes,
-    s.title_municipality as municipality_name,
+    -- 法人の市区町村名と前方一致で比較できるように、空白 (原典には「三重県　鈴鹿市」がある) と先頭の都道府県名を除く
+    nullif(regexp_replace(
+        regexp_replace(s.title_municipality, '[\s　]', '', 'g'),
+        '^(北海道|東京都|大阪府|京都府|[^都道府県]{2,3}県)', ''
+    ), '') as municipality_name,
     i.industry_codes,
     -- 原典は「300名以下」「901名以上」「従業員数の制約なし」の形。制約なしと未記入は両方 NULL
     try_cast(regexp_extract(s.target_number_of_employees, '^(\d+)名以下$', 1) as integer) as employees_max,

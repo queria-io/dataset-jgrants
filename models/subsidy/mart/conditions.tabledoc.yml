@@ -26,7 +26,7 @@ columns:
     description: JIS X 0401 の 2 桁の配列。list_contains(prefecture_codes, '13') で東京都が対象の募集回を絞れます
   - name: municipality_name
     title: 対象の市区町村
-    description: subsidies の title_municipality。市区町村の補助金だけに入ります
+    description: subsidies の title_municipality から空白と先頭の都道府県名を除いたもの（宗像市・横浜市 など）。市区町村の補助金だけに入ります
   - name: industry_codes
     title: 対象の業種コード
     description: 日本標準産業分類の大分類コード（A〜T）の配列
