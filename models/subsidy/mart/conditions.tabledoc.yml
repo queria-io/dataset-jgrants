@@ -1,13 +1,14 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: Jグランツの補助金の対象条件
 description: |-
-  募集回ごとの対象地域・業種・従業員数を、法人の所在地・業種・従業員数と比べられる形にしたものです。1 行が 1 募集回です。
+  募集回ごとの対象地域・業種・従業員数を、法人の所在地・業種・従業員数と比較できる形にしたものです。1 行が 1 募集回です。受付期間は rounds、補助金名・補助率・補助上限額は subsidies と結合して引きます。
 
   - 対象地域は都道府県コードの配列です。地方は含まれる都道府県に展開し、全国は 47 都道府県すべてを並べます
   - 市区町村の補助金も原典では都道府県で登録されています。市区町村はタイトルにある市区町村名（municipality_name）だけで判定できます
   - 業種は日本標準産業分類の大分類コード（A〜T）の配列です。全業種が対象の補助金は 20 コードすべてを並べます
   - 従業員数の上限・下限が NULL の行は、従業員数の制約なしか未記入です（原典で区別できません）
-  - 原典に対象地域も業種も無い募集回は、prefecture_codes が空の配列、industry_codes が NULL です
+  - 原典に対象地域が無い募集回と、対象地域が海外だけの募集回は、prefecture_codes が空の配列です
+  - 原典に業種が無い補助金の募集回は、industry_codes が NULL です
 primary_key: [round_id]
 sources: [api]
 columns:
@@ -29,29 +30,10 @@ columns:
   - name: industry_codes
     title: 対象の業種コード
     description: 日本標準産業分類の大分類コード（A〜T）の配列
+    dimension: categorical
   - name: employees_max
     title: 従業員数の上限
     description: 「300名以下」なら 300。制約なしか未記入は NULL
   - name: employees_min
     title: 従業員数の下限
     description: 「901名以上」なら 901。制約なしか未記入は NULL
-  - name: use_purposes
-    title: 利用目的
-    description: subsidies の use_purposes
-    dimension: categorical
-  - name: acceptance_start_at
-    title: 受付開始日時
-    description: rounds の acceptance_start_at
-  - name: acceptance_end_at
-    title: 受付終了日時
-    description: rounds の acceptance_end_at
-  - name: title
-    title: 補助金名
-  - name: subsidy_rate
-    title: 補助率
-    description: 原典の文字のまま
-  - name: subsidy_max_limit
-    title: 補助上限額
-    description: 円。0 は上限なしか未記入です
-  - name: portal_url
-    title: Jグランツのページ

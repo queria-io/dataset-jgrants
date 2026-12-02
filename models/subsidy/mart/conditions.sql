@@ -1,5 +1,7 @@
-{# 募集回 1 回 1 行の、対象になる条件。補助金を法人の所在地・業種・従業員数で絞るときに、配列と数値を比べるだけで済むようにする。
-   地方は都道府県に展開し、全国は 47 都道府県すべてを並べる。業種は日本標準産業分類の大分類コードにする。 #}
+{# 募集回 1 回 1 行の、対象になる条件。補助金を法人の所在地・業種・従業員数で絞るときに、配列と数値の比較で絞れるようにする。
+   地方は都道府県に展開し、全国は 47 都道府県すべてを並べる。業種は日本標準産業分類の大分類コードにする。
+   受付期間・補助金名などは rounds と subsidies にあり、ここには写さない。
+   対応表に無い地域名・業種名が原典に現れたら、配列から黙って落とさずにビルドを止める。 #}
 
 with region_prefectures(area_name, prefecture_codes) as (
     values
@@ -38,10 +40,11 @@ industry_codes(industry, industry_code) as (
 ),
 
 area_prefectures as (
-    select a.round_id, unnest(r.prefecture_codes) as prefecture_code
+    -- 区分の判定できない地域 (area_level が NULL) も地方の対応表で引き、無ければ止める
+    select a.round_id, unnest(coalesce(r.prefecture_codes, error('unknown area: ' || a.area_name))) as prefecture_code
     from {{ ref('round_areas') }} as a
-    join region_prefectures as r using (area_name)
-    where a.area_level = 'region'
+    left join region_prefectures as r using (area_name)
+    where a.area_level = 'region' or a.area_level is null
     union
     select round_id, prefecture_code
     from {{ ref('round_areas') }}
@@ -66,9 +69,11 @@ national as (
 ),
 
 industries as (
-    select s.subsidy_id, list(c.industry_code order by c.industry_code) as industry_codes
+    select
+        s.subsidy_id,
+        list(coalesce(c.industry_code, error('unknown industry: ' || s.industry)) order by c.industry_code) as industry_codes
     from (select subsidy_id, unnest(industries) as industry from {{ ref('subsidies') }}) as s
-    join industry_codes as c using (industry)
+    left join industry_codes as c using (industry)
     group by s.subsidy_id
 )
 
@@ -81,14 +86,7 @@ select
     i.industry_codes,
     -- 原典は「300名以下」「901名以上」「従業員数の制約なし」の形。制約なしと未記入は両方 NULL
     try_cast(regexp_extract(s.target_number_of_employees, '^(\d+)名以下$', 1) as integer) as employees_max,
-    try_cast(regexp_extract(s.target_number_of_employees, '^(\d+)名以上$', 1) as integer) as employees_min,
-    s.use_purposes,
-    r.acceptance_start_at,
-    r.acceptance_end_at,
-    s.title,
-    s.subsidy_rate,
-    s.subsidy_max_limit,
-    s.portal_url
+    try_cast(regexp_extract(s.target_number_of_employees, '^(\d+)名以上$', 1) as integer) as employees_min
 from {{ ref('rounds') }} as r
 join {{ ref('subsidies') }} as s using (subsidy_id)
 left join national as n using (round_id)

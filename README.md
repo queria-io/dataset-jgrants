@@ -50,14 +50,16 @@ WHERE list_contains(industries, '製造業');
 東京都の製造業（業種コード E）、従業員 50 人の法人が対象になりうる、受付中の補助金:
 
 ```sql
-SELECT title, subsidy_rate, subsidy_max_limit, acceptance_end_at, portal_url
-FROM jgrants.subsidy.conditions
-WHERE list_contains(prefecture_codes, '13')
-  AND list_contains(industry_codes, 'E')
-  AND coalesce(employees_max >= 50, true)
-  AND coalesce(employees_min <= 50, true)
-  AND acceptance_start_at <= now() AND now() < acceptance_end_at
-ORDER BY acceptance_end_at;
+SELECT s.title, s.subsidy_rate, s.subsidy_max_limit, r.acceptance_end_at, s.portal_url
+FROM jgrants.subsidy.conditions AS c
+JOIN jgrants.subsidy.rounds AS r USING (round_id)
+JOIN jgrants.subsidy.subsidies AS s ON s.subsidy_id = c.subsidy_id
+WHERE list_contains(c.prefecture_codes, '13')
+  AND list_contains(c.industry_codes, 'E')
+  AND coalesce(c.employees_max >= 50, true)
+  AND coalesce(c.employees_min <= 50, true)
+  AND r.acceptance_start_at <= now() AND now() < r.acceptance_end_at
+ORDER BY r.acceptance_end_at;
 ```
 
 `conditions` では地方を都道府県に展開し、全国の募集回には 47 都道府県すべてを並べています。業種は日本標準産業分類の大分類コード（A〜T）です。
