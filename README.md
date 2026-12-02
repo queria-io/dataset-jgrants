@@ -16,6 +16,7 @@
 | `subsidy.subsidies` | 1 行が 1 補助金。名前・概要・利用目的・業種・補助率・補助上限額 |
 | `subsidy.rounds` | 1 行が 1 補助金の 1 募集回。受付期間・事業完了期限・対象地域 |
 | `subsidy.round_areas` | 1 行が 1 募集回の 1 地域。都道府県の行には都道府県コード |
+| `subsidy.conditions` | 1 行が 1 募集回。対象の都道府県コード・業種コード・従業員数の上限と下限 |
 | `subsidy.details` | 補助金詳細 API の JSON。上のテーブルにない項目を見るときに使います |
 
 受付期間と対象地域は募集回ごとに異なることがあるため、`subsidies` ではなく `rounds` と `round_areas` に持たせています。多くの補助金は募集回が 1 つですが、地域ブロックごとに募集する補助金は複数の募集回を持ちます。
@@ -45,6 +46,23 @@ WHERE list_contains(industries, '製造業');
 ```
 
 全業種・全目的が対象の補助金は、すべての区分を配列に並べています。そのため、ある業種で使える補助金は `list_contains` だけで検索できます。
+
+東京都の製造業（業種コード E）、従業員 50 人の法人が対象になりうる、受付中の補助金:
+
+```sql
+SELECT s.title, s.subsidy_rate, s.subsidy_max_limit, r.acceptance_end_at, s.portal_url
+FROM jgrants.subsidy.conditions AS c
+JOIN jgrants.subsidy.rounds AS r USING (round_id)
+JOIN jgrants.subsidy.subsidies AS s ON s.subsidy_id = c.subsidy_id
+WHERE list_contains(c.prefecture_codes, '13')
+  AND list_contains(c.industry_codes, 'E')
+  AND coalesce(c.employees_max >= 50, true)
+  AND coalesce(c.employees_min <= 50, true)
+  AND r.acceptance_start_at <= now() AND now() < r.acceptance_end_at
+ORDER BY r.acceptance_end_at;
+```
+
+`conditions` では地方を都道府県に展開し、全国の募集回には 47 都道府県すべてを並べています。業種は日本標準産業分類の大分類コード（A〜T）です。
 
 ## 収録範囲の注意
 

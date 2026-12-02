@@ -20,7 +20,8 @@ jobs:
       # 共通のスクリプト (dataset-shared) を main で取得する
       - run: git clone --depth=1 https://github.com/queria-io/dataset-shared.git shared
       - uses: astral-sh/setup-uv@v7
-      - run: uv sync
+      # fdl-cli は Sync と同じバージョン (dataset-shared の scripts/build-fdl.sh が固定する) に統一する
+      - run: uv lock --upgrade-package "fdl-cli==$(sed -n 's/^FDL_CLI_VERSION=//p' shared/scripts/build-fdl.sh)" && uv sync
       # 前回の詳細は公開中の main から読む（Sync と同じく fdl clone で）。書き戻しはしない
       # fdl clone はバージョンの説明 (dataset.json と README.md など) を実行したフォルダに書き、
       # 同じ名前のファイルがあると止まる。説明はこのリポジトリの tabledoc.yml なので、空のフォルダで実行する
