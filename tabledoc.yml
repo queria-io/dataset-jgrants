@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: jgrants
-title: デジタル庁 Jグランツ 補助金
-description: |-
-  デジタル庁の補助金申請システム「Jグランツ」に載っている補助金の一覧です。補助金ごとの補助率・補助上限額と、募集回ごとの受付期間・対象地域を収録し、毎日更新します。
+title:
+  ja: デジタル庁 Jグランツ 補助金
+  en: Digital Agency jGrants Subsidies
+description:
+  ja: |-
+    デジタル庁の補助金申請システム「Jグランツ」に載っている補助金の一覧です。補助金ごとの補助率・補助上限額と、募集回ごとの受付期間・対象地域を収録し、毎日更新します。
 
-  出典：Jグランツ（デジタル庁）。Queria が公開 API から取得して加工したものです。
+    出典：Jグランツ（デジタル庁）。Queria が公開 API から取得して加工したものです。
+  en: |-
+    A list of the subsidies published on jGrants, the subsidy application system of the Digital Agency. It holds the subsidy rate and maximum subsidy amount of each subsidy, and the application period and target regions of each call for applications. Updated daily.
+
+    Source: jGrants (Digital Agency). Retrieved from the public API and processed by Queria.
 image: cover.png
 topics:
   - 補助金
