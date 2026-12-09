@@ -86,7 +86,7 @@ select
     nullif(regexp_replace(
         regexp_replace(s.title_municipality, '[\s　]', '', 'g'),
         '^(北海道|東京都|大阪府|京都府|[^都道府県]{2,3}県)', ''
-    ), '') as municipality_name,
+    ), '') as city_and_county,
     i.industry_codes,
     -- 原典は「300名以下」「901名以上」「従業員数の制約なし」の形。制約なしと未記入は両方 NULL
     try_cast(regexp_extract(s.target_number_of_employees, '^(\d+)名以下$', 1) as integer) as employees_max,

@@ -3,7 +3,7 @@
 select
     id,
     fingerprint,
-    fetched_at,
+    fetched_at as retrieved_at,
     list_json,
     detail_json
 from {{ ref('raw_details') }}

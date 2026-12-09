@@ -110,7 +110,7 @@ def previous_rows() -> dict[str, dict]:
     con.execute(f"ATTACH 'ducklake:{working}' AS previous (READ_ONLY, META_TYPE 'sqlite')")
     try:
         rows = con.sql(
-            "select id, fingerprint, fetched_at, list_json, detail_json "
+            "select id, fingerprint, retrieved_at as fetched_at, list_json, detail_json "
             "from previous.subsidy.details"
         ).fetchall()
     except duckdb.CatalogException as error:
