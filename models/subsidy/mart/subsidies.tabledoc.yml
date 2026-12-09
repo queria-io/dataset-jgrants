@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: Jグランツの補助金
-description: |-
-  Jグランツに載っている補助金です。1 行が 1 補助金で、受付が終わったものも含みます。
+title:
+  ja: Jグランツの補助金
+  en: jGrants subsidies
+description:
+  ja: |-
+    Jグランツに載っている補助金です。1 行が 1 補助金で、受付が終わったものも含みます。
 
-  - Jグランツで申請を受けない自治体の補助金は含みません
-  - 補助上限額の 0 は、上限なしか未記入です（原典で区別できません）
-  - 公募要領・交付要綱・申請様式はファイル名だけを持ちます
+    - Jグランツで申請を受けない自治体の補助金は含みません
+    - 補助上限額の 0 は、上限なしか未記入です（原典で区別できません）
+    - 公募要領・交付要綱・申請様式はファイル名だけを持ちます
+  en: |-
+    Subsidies published on jGrants. Each row is one subsidy, including those whose application period has ended.
+
+    - Subsidies of local governments that do not accept applications through jGrants are not included
+    - A maximum subsidy amount of 0 means either no limit or blank (the original data does not distinguish them)
+    - Application guidelines, grant guidelines, and application forms keep only file names
 primary_key: [subsidy_id]
 sources: [api]
 columns:

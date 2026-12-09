@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: Jグランツの補助金の募集回
-description: |-
-  補助金の募集回です。1 行が 1 補助金の 1 回で、受付期間・事業完了期限・対象地域を持ちます。
+title:
+  ja: Jグランツの補助金の募集回
+  en: jGrants subsidy calls for applications
+description:
+  ja: |-
+    補助金の募集回です。1 行が 1 補助金の 1 回で、受付期間・事業完了期限・対象地域を持ちます。
 
-  - 日時はタイムゾーン付きです（原典は UTC）
-  - 原典の入力誤り（3026 年など）を避けるため、2100 年より後の日時は NULL にしています
+    - 日時はタイムゾーン付きです（原典は UTC）
+    - 原典の入力誤り（3026 年など）を避けるため、2100 年より後の日時は NULL にしています
+  en: |-
+    Calls for applications of subsidies. Each row is one call of one subsidy, with the application period, project completion deadline, and target areas.
+
+    - Date-times have time zones (the original data is in UTC)
+    - To avoid input errors in the original data (such as the year 3026), date-times after the year 2100 are set to NULL
 primary_key: [round_id]
 sources: [api]
 columns:
