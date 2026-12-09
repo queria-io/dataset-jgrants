@@ -109,8 +109,13 @@ def previous_rows() -> dict[str, dict]:
     working = os.environ["FDL_WORKING"].replace("'", "''")
     con.execute(f"ATTACH 'ducklake:{working}' AS previous (READ_ONLY, META_TYPE 'sqlite')")
     try:
+        columns = {
+            r[0] for r in con.sql("describe previous.subsidy.details").fetchall()
+        }
+        # 改名前に公開した版は列名が fetched_at
+        retrieved = "retrieved_at" if "retrieved_at" in columns else "fetched_at"
         rows = con.sql(
-            "select id, fingerprint, retrieved_at as fetched_at, list_json, detail_json "
+            f"select id, fingerprint, {retrieved} as fetched_at, list_json, detail_json "
             "from previous.subsidy.details"
         ).fetchall()
     except duckdb.CatalogException as error:
