@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: Jグランツの補助金の対象地域
-description: |-
-  募集回の対象地域を 1 地域 1 行に分けたものです。都道府県の行には都道府県コードを付けています。
+title:
+  ja: Jグランツの補助金の対象地域
+  en: jGrants subsidy target areas
+description:
+  ja: |-
+    募集回の対象地域を 1 地域 1 行に分けたものです。都道府県の行には都道府県コードを付けています。
 
-  - 地域は全国・47 都道府県・8 地方・海外だけで、市区町村は含みません
-  - 全国だけを書いた募集回があるため、都道府県で絞るときは area_level = 'national' の行も含めてください
+    - 地域は全国・47 都道府県・8 地方・海外だけで、市区町村は含みません
+    - 全国だけを書いた募集回があるため、都道府県で絞るときは area_level = 'national' の行も含めてください
+  en: |-
+    The target areas of each call for applications, split into one row per area. Rows for prefectures have a prefecture code.
+
+    - Areas are only nationwide, the 47 prefectures, the 8 regions, and overseas. Municipalities are not included
+    - Some calls for applications list only nationwide, so include rows with area_level = 'national' when filtering by prefecture
 primary_key: [round_id, area_name]
 sources: [api]
 columns:

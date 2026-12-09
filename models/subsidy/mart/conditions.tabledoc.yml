@@ -1,14 +1,26 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: Jグランツの補助金の対象条件
-description: |-
-  募集回ごとの対象地域・業種・従業員数を、法人の所在地・業種・従業員数と比較できる形にしたものです。1 行が 1 募集回です。受付期間は rounds、補助金名・補助率・補助上限額は subsidies と結合して引きます。
+title:
+  ja: Jグランツの補助金の対象条件
+  en: jGrants subsidy eligibility conditions
+description:
+  ja: |-
+    募集回ごとの対象地域・業種・従業員数を、法人の所在地・業種・従業員数と比較できる形にしたものです。1 行が 1 募集回です。受付期間は rounds、補助金名・補助率・補助上限額は subsidies と結合して取得します。
 
-  - 対象地域は都道府県コードの配列です。地方は含まれる都道府県に展開し、全国は 47 都道府県すべてを並べます
-  - 市区町村の補助金も原典では都道府県で登録されています。市区町村はタイトルにある市区町村名（municipality_name）だけで判定できます
-  - 業種は日本標準産業分類の大分類コード（A〜T）の配列です。全業種が対象の補助金は 20 コードすべてを並べます
-  - 従業員数の上限・下限が NULL の行は、従業員数の制約なしか未記入です（原典で区別できません）
-  - 原典に対象地域が無い募集回と、対象地域が海外だけの募集回は、prefecture_codes が空の配列です
-  - 原典に業種が無い補助金の募集回は、industry_codes が NULL です
+    - 対象地域は都道府県コードの配列です。地方は含まれる都道府県すべてに置き換え、全国は 47 都道府県すべてを並べます
+    - 市区町村の補助金も原典では都道府県で登録されています。市区町村を判定できるのは、タイトルから取り出した市区町村名（city_and_county）だけです
+    - 業種は日本標準産業分類の大分類コード（A〜T）の配列です。全業種が対象の補助金は 20 コードすべてを並べます
+    - 従業員数の上限・下限が NULL の行は、従業員数の制約なしか未記入です（原典で区別できません）
+    - 原典に対象地域が無い募集回と、対象地域が海外だけの募集回は、prefecture_codes が空の配列です
+    - 原典に業種が無い補助金の募集回は、industry_codes が NULL です
+  en: |-
+    The target regions, industries, and number of employees of each call for applications, in a form that can be compared with a company's location, industry, and number of employees. Each row is one call for applications. Join rounds for the application period, and subsidies for the subsidy name, subsidy rate, and maximum subsidy amount.
+
+    - The target regions are an array of prefecture codes. A region such as Kanto is replaced by all the prefectures it contains, and a nationwide subsidy lists all 47 prefectures
+    - Subsidies of municipalities are also registered by prefecture in the original data. A municipality can only be determined from the municipality name taken from the title (city_and_county)
+    - Industries are an array of major division codes (A to T) of the Japan Standard Industrial Classification. A subsidy open to all industries lists all 20 codes
+    - Rows where the maximum or minimum number of employees is NULL either have no restriction or leave it blank (the original data does not distinguish them)
+    - Calls for applications with no target region in the original data, or with only overseas regions, have an empty prefecture_codes array
+    - Calls for applications of subsidies with no industry in the original data have NULL industry_codes
 primary_key: [round_id]
 sources: [api]
 columns:
@@ -24,7 +36,7 @@ columns:
   - name: prefecture_codes
     title: 対象の都道府県コード
     description: JIS X 0401 の 2 桁の配列。list_contains(prefecture_codes, '13') で東京都が対象の募集回を絞れます
-  - name: municipality_name
+  - name: city_and_county
     title: 対象の市区町村
     description: subsidies の title_municipality から空白と先頭の都道府県名を除いたもの（宗像市・横浜市 など）。市区町村の補助金だけに入ります
   - name: industry_codes

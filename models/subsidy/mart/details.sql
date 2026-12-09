@@ -4,7 +4,7 @@
 select
     id,
     fingerprint,
-    fetched_at,
+    retrieved_at,
     list_json,
     detail_json
 from {{ ref('stg_details') }}

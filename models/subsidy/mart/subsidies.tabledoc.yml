@@ -1,17 +1,26 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: Jグランツの補助金
-description: |-
-  Jグランツに載っている補助金です。1 行が 1 補助金で、受付が終わったものも含みます。
+title:
+  ja: Jグランツの補助金
+  en: jGrants subsidies
+description:
+  ja: |-
+    Jグランツに載っている補助金です。1 行が 1 補助金で、受付が終わったものも含みます。
 
-  - Jグランツで申請を受けない自治体の補助金は含みません
-  - 補助上限額の 0 は、上限なしか未記入です（原典で区別できません）
-  - 公募要領・交付要綱・申請様式はファイル名だけを持ちます
+    - Jグランツで申請を受けない自治体の補助金は含みません
+    - 補助上限額の 0 は、上限なしか未記入です（原典で区別できません）
+    - 公募要領・交付要綱・申請様式はファイル名だけを持ちます
+  en: |-
+    Subsidies published on jGrants. Each row is one subsidy, including those whose application period has ended.
+
+    - Subsidies of local governments that do not accept applications through jGrants are not included
+    - A maximum subsidy amount of 0 means either no limit or blank (the original data does not distinguish them)
+    - Application guidelines, grant guidelines, and application forms keep only file names
 primary_key: [subsidy_id]
 sources: [api]
 columns:
   - name: subsidy_id
     title: 補助金 ID
-    description: Jグランツの補助金 ID（18 文字）。portal_url の末尾と同じです
+    description: Jグランツの補助金 ID（18 文字）。source_url の末尾と同じです
   - name: subsidy_number
     title: 補助金番号
     description: Jグランツの管理番号（S-00010016 の形）
@@ -46,10 +55,10 @@ columns:
   - name: subsidy_max_limit
     title: 補助上限額
     description: 円。0 は上限なしか未記入です
-  - name: request_reception
+  - name: has_request_reception
     title: 申請受付の有無
     description: 原典の request_reception_presence が「有」なら true
-  - name: multiple_requests_allowed
+  - name: is_multiple_requests_allowed
     title: 複数申請の可否
   - name: grant_type
     title: 類型
@@ -58,7 +67,7 @@ columns:
   - name: program_name
     title: 事業名
     description: 原典の institution_name。実施機関名ではなく事業名が入っています
-  - name: portal_url
+  - name: source_url
     title: Jグランツのページ
   - name: guideline_files
     title: 公募要領のファイル名
@@ -66,7 +75,7 @@ columns:
     title: 交付要綱のファイル名
   - name: form_files
     title: 申請様式のファイル名
-  - name: fetched_at
+  - name: retrieved_at
     title: 取得日時
     description: この行の詳細を Jグランツから取得した日時
 metrics:
