@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: Jグランツの補助金詳細（原典 JSON）
-description: |-
-  Jグランツの公開 API が返す補助金詳細（V2）の JSON を、1 補助金 1 行で持ちます。subsidies・rounds にない項目を見るときに使います。
+title:
+  ja: Jグランツの補助金詳細（原典 JSON）
+  en: jGrants subsidy details (original JSON)
+description:
+  ja: |-
+    Jグランツの公開 API が返す補助金詳細（V2）の JSON を、1 補助金 1 行で持ちます。subsidies・rounds にない項目を見るときに使います。
 
-  - 添付は base64 の本体を除き、ファイル名だけを持ちます
+    - 添付は base64 の本体を除き、ファイル名だけを持ちます
+  en: |-
+    The subsidy details (V2) JSON returned by the jGrants public API, one row per subsidy. Use it to look at fields that are not in subsidies or rounds.
+
+    - Attachments keep only file names, without the base64 content
 primary_key: [id]
 sources: [api]
 columns:
