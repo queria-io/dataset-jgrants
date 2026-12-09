@@ -38,14 +38,14 @@ select
     j ->> 'target_number_of_employees' as target_number_of_employees,
     j ->> 'subsidy_rate' as subsidy_rate,
     try_cast(j ->> 'subsidy_max_limit' as bigint) as subsidy_max_limit,
-    case j ->> 'request_reception_presence' when '有' then true when '無' then false end as request_reception,
-    try_cast(j ->> 'is_enable_multiple_request' as boolean) as multiple_requests_allowed,
+    case j ->> 'request_reception_presence' when '有' then true when '無' then false end as has_request_reception,
+    try_cast(j ->> 'is_enable_multiple_request' as boolean) as is_multiple_requests_allowed,
     j ->> 'granttype' as grant_type,
     -- 原典の institution_name。中身は実施機関ではなく事業名
     j ->> 'institution_name' as program_name,
-    j ->> 'front_subsidy_detail_page_url' as portal_url,
+    j ->> 'front_subsidy_detail_page_url' as source_url,
     guideline_files,
     outline_files,
     form_files,
-    cast(fetched_at as timestamptz) as fetched_at
+    cast(fetched_at as timestamptz) as retrieved_at
 from files

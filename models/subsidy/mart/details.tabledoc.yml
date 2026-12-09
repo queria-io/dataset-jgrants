@@ -11,7 +11,7 @@ columns:
     title: 補助金 ID
   - name: fingerprint
     title: 一覧の行の SHA-256
-  - name: fetched_at
+  - name: retrieved_at
     title: 詳細の取得日時
     description: ISO 8601（UTC）
   - name: list_json
