@@ -19,64 +19,134 @@ primary_key: [subsidy_id]
 sources: [api]
 columns:
   - name: subsidy_id
-    title: 補助金 ID
-    description: Jグランツの補助金 ID（18 文字）。source_url の末尾と同じです
+    title:
+      ja: 補助金 ID
+      en: Subsidy ID
+    description:
+      ja: Jグランツの補助金 ID（18 文字）。source_url の末尾と同じです
+      en: jGrants subsidy ID (18 characters). Same as the end of source_url
   - name: subsidy_number
-    title: 補助金番号
-    description: Jグランツの管理番号（S-00010016 の形）
+    title:
+      ja: 補助金番号
+      en: Subsidy number
+    description:
+      ja: Jグランツの管理番号（S-00010016 の形）
+      en: jGrants management number (in the form S-00010016)
   - name: title
-    title: 補助金名
+    title:
+      ja: 補助金名
+      en: Subsidy name
   - name: title_municipality
-    title: タイトルにある市区町村
-    description: タイトル先頭の【】にある市区町村名（福岡県宗像市 など）
+    title:
+      ja: タイトルにある市区町村
+      en: Municipality in the title
+    description:
+      ja: タイトル先頭の【】にある市区町村名（福岡県宗像市 など）
+      en: Municipality name in the lenticular brackets at the beginning of the title ("福岡県宗像市" (Munakata City, Fukuoka Prefecture), etc.)
   - name: catch_phrase
-    title: キャッチフレーズ
+    title:
+      ja: キャッチフレーズ
+      en: Catchphrase
   - name: detail_html
-    title: 概要（HTML）
-    description: 原典の概要。問い合わせ先や外部リンクを含みます
+    title:
+      ja: 概要（HTML）
+      en: Summary (HTML)
+    description:
+      ja: 原典の概要。問い合わせ先や外部リンクを含みます
+      en: Summary in the source. Includes contact information and external links
   - name: detail_text
-    title: 概要
-    description: detail_html からタグを除いたテキスト。段落は改行で区切ります
+    title:
+      ja: 概要
+      en: Summary
+    description:
+      ja: detail_html からタグを除いたテキスト。段落は改行で区切ります
+      en: Text of detail_html with tags removed. Paragraphs are separated by line breaks
   - name: use_purposes
-    title: 利用目的
-    description: Jグランツの検索区分（設備整備・IT導入をしたい など）の配列。15 種類
+    title:
+      ja: 利用目的
+      en: Purpose of use
+    description:
+      ja: Jグランツの検索区分（設備整備・IT導入をしたい など）の配列。15 種類
+      en: Array of jGrants search categories (such as "設備整備・IT導入をしたい" (want to invest in equipment or introduce IT)). 15 types
     dimension: categorical
   - name: industries
-    title: 業種
-    description: Jグランツの検索区分の配列。20 種類
+    title:
+      ja: 業種
+      en: Industry
+    description:
+      ja: Jグランツの検索区分の配列。20 種類
+      en: Array of jGrants search categories. 20 types
     dimension: categorical
   - name: target_number_of_employees
-    title: 対象の従業員数
-    description: 従業員数の制約なし・300名以下 など
+    title:
+      ja: 対象の従業員数
+      en: Number of employees covered
+    description:
+      ja: 従業員数の制約なし・300名以下 など
+      en: No limit on number of employees, 300 or fewer, etc.
     dimension: categorical
   - name: subsidy_rate
-    title: 補助率
-    description: 原典の文字のまま（1/2、３／４ など）
+    title:
+      ja: 補助率
+      en: Subsidy rate
+    description:
+      ja: 原典の文字のまま（1/2、３／４ など）
+      en: Characters as in the source (1/2, "３／４", etc.)
   - name: subsidy_max_limit
-    title: 補助上限額
-    description: 円。0 は上限なしか未記入です
+    title:
+      ja: 補助上限額
+      en: Maximum subsidy amount
+    description:
+      ja: 円。0 は上限なしか未記入です
+      en: yen. 0 means no upper limit or not filled in
   - name: has_request_reception
-    title: 申請受付の有無
-    description: 原典の request_reception_presence が「有」なら true
+    title:
+      ja: 申請受付の有無
+      en: Whether applications are accepted
+    description:
+      ja: 原典の request_reception_presence が「有」なら true
+      en: true if request_reception_presence in the source is "有" (yes)
   - name: is_multiple_requests_allowed
-    title: 複数申請の可否
+    title:
+      ja: 複数申請の可否
+      en: Whether multiple applications are allowed
   - name: grant_type
-    title: 類型
-    description: 一般・一般型 など
+    title:
+      ja: 類型
+      en: Type
+    description:
+      ja: 一般・一般型 など
+      en: '"一般" (general), "一般型" (general type), etc.'
     dimension: categorical
   - name: program_name
-    title: 事業名
-    description: 原典の institution_name。実施機関名ではなく事業名が入っています
+    title:
+      ja: 事業名
+      en: Project name
+    description:
+      ja: 原典の institution_name。実施機関名ではなく事業名が入っています
+      en: institution_name in the source. Contains the project name, not the name of the implementing organization
   - name: source_url
-    title: Jグランツのページ
+    title:
+      ja: Jグランツのページ
+      en: jGrants page
   - name: guideline_files
-    title: 公募要領のファイル名
+    title:
+      ja: 公募要領のファイル名
+      en: File name of the application guidelines
   - name: outline_files
-    title: 交付要綱のファイル名
+    title:
+      ja: 交付要綱のファイル名
+      en: File name of the grant guidelines
   - name: form_files
-    title: 申請様式のファイル名
+    title:
+      ja: 申請様式のファイル名
+      en: File name of application form
   - name: retrieved_at
-    title: 取得日時
-    description: この行の詳細を Jグランツから取得した日時
+    title:
+      ja: 取得日時
+      en: Retrieval date and time
+    description:
+      ja: この行の詳細を Jグランツから取得した日時
+      en: Date and time the details of this row were obtained from jGrants
 metrics:
   - {name: subsidy_max_limit, agg: max, expr: subsidy_max_limit}
