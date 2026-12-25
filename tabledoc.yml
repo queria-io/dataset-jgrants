@@ -45,4 +45,6 @@ spatial_coverage:
 update_frequency: daily
 schemas:
   - name: subsidy
-    title: 補助金
+    title:
+      ja: 補助金
+      en: Subsidies
