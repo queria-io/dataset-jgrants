@@ -17,19 +17,39 @@ primary_key: [round_id, area_name]
 sources: [api]
 columns:
   - name: round_id
-    title: 募集回 ID
-    description: rounds の round_id
+    title:
+      ja: 募集回 ID
+      en: Recruitment round ID
+    description:
+      ja: rounds の round_id
+      en: round_id in rounds
   - name: subsidy_id
-    title: 補助金 ID
-    description: subsidies の subsidy_id
+    title:
+      ja: 補助金 ID
+      en: Subsidy ID
+    description:
+      ja: subsidies の subsidy_id
+      en: subsidy_id in subsidies
   - name: area_name
-    title: 地域
-    description: 全国・都道府県名・地方名・海外
+    title:
+      ja: 地域
+      en: Area
+    description:
+      ja: 全国・都道府県名・地方名・海外
+      en: Nationwide, prefecture name, region name, or overseas
   - name: area_level
-    title: 地域の区分
-    description: national（全国）、prefecture（都道府県）、region（地方）、overseas（海外）
+    title:
+      ja: 地域の区分
+      en: Area division
+    description:
+      ja: national（全国）、prefecture（都道府県）、region（地方）、overseas（海外）
+      en: national (whole country), prefecture, region, overseas
     dimension: categorical
   - name: prefecture_code
-    title: 都道府県コード
-    description: JIS X 0401 の 2 桁。都道府県の行だけに入ります
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: JIS X 0401 の 2 桁。都道府県の行だけに入ります
+      en: 2 digits of JIS X 0401. Filled only in prefecture rows
     entity: prefecture

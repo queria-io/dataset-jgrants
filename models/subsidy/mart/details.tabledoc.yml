@@ -15,14 +15,26 @@ primary_key: [id]
 sources: [api]
 columns:
   - name: id
-    title: 補助金 ID
+    title:
+      ja: 補助金 ID
+      en: Subsidy ID
   - name: fingerprint
-    title: 一覧の行の SHA-256
+    title:
+      ja: 一覧の行の SHA-256
+      en: SHA-256 of the list row
   - name: retrieved_at
-    title: 詳細の取得日時
+    title:
+      ja: 詳細の取得日時
+      en: Date and time details were retrieved
     description: ISO 8601（UTC）
   - name: list_json
-    title: 一覧 API の行（JSON）
+    title:
+      ja: 一覧 API の行（JSON）
+      en: List API row (JSON)
   - name: detail_json
-    title: 詳細 API の結果（JSON）
-    description: 添付はファイル名だけです
+    title:
+      ja: 詳細 API の結果（JSON）
+      en: Detail API result (JSON)
+    description:
+      ja: 添付はファイル名だけです
+      en: Attachments are file names only
