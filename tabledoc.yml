@@ -14,16 +14,27 @@ description:
     Source: jGrants (Digital Agency). Retrieved from the public API and processed by Queria.
 image: cover.png
 topics:
-  - 補助金
-  - 助成金
-  - Jグランツ
-  - jGrants
-  - 公募
-  - 受付期間
-  - 補助率
-  - 補助上限額
-  - 中小企業
-  - デジタル庁
+  ja:
+    - 補助金
+    - 助成金
+    - Jグランツ
+    - jGrants
+    - 公募
+    - 受付期間
+    - 補助率
+    - 補助上限額
+    - 中小企業
+    - デジタル庁
+  en:
+    - subsidies
+    - grants
+    - jGrants
+    - calls for applications
+    - application period
+    - subsidy rate
+    - maximum subsidy
+    - small and medium-sized enterprises
+    - Digital Agency
 language: ja
 licenses:
   - CC-BY-4.0
