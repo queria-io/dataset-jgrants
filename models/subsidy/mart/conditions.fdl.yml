@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: subsidy.conditions
 title:
   ja: Jグランツの補助金の対象条件
   en: jGrants subsidy eligibility conditions
