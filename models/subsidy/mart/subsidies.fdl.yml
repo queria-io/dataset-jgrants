@@ -149,5 +149,3 @@ columns:
     description:
       ja: この行の詳細を Jグランツから取得した日時
       en: Date and time the details of this row were obtained from jGrants
-metrics:
-  - {name: subsidy_max_limit, agg: max, expr: subsidy_max_limit}

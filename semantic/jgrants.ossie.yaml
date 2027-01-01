@@ -1,0 +1,17 @@
+version: 0.3.0.dev0
+name: jgrants
+datasets:
+- name: subsidy__subsidies
+  source:
+    kind: table
+    identifier:
+    - subsidy
+    - subsidies
+  fields:
+  - name: src_subsidy_max_limit
+    expression:
+      sql: '"subsidy_max_limit"'
+  metrics:
+  - name: subsidy_max_limit
+    expression:
+      sql: max(src_subsidy_max_limit)
