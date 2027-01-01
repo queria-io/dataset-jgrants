@@ -74,7 +74,7 @@
   "resources": [
     {
       "name": "metrics",
-      "path": "semantic/jgrants.ossie.yaml"
+      "path": "semantics/jgrants.ossie.yaml"
     }
   ]
 }
