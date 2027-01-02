@@ -127,8 +127,9 @@ def previous_rows() -> dict[str, dict]:
     return {r[0]: dict(zip(keys, r)) for r in rows}
 
 
-def download_jgrants(output: Path = OUTPUT) -> int:
-    listed = list_subsidies()
+def download_jgrants(output: Path = OUTPUT, *, listed: dict | None = None) -> int:
+    if listed is None:
+        listed = list_subsidies()
     logger.info("  一覧の重複を除いて %d 件", len(listed))
     if not listed:
         raise SystemExit("一覧が 0 件（API の形が変わった？）")
@@ -160,6 +161,10 @@ def download_jgrants(output: Path = OUTPUT) -> int:
     fetched = sum(r["fetched_at"] == now for r in rows.values())
     logger.info("  詳細を取り直した %d 件、前回のまま %d 件", fetched, len(rows) - fetched)
 
+    return write_rows(rows, output)
+
+
+def write_rows(rows: dict, output: Path) -> int:
     output.parent.mkdir(parents=True, exist_ok=True)
     with replacing(output) as partial, partial.open("w", encoding="utf-8") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows.values())

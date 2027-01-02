@@ -29,7 +29,7 @@ jobs:
       - run: uv run python ci/previous.py
         env:
           FDL_WORKING: ${{ github.workspace }}/.fdl/work.sqlite
-      - run: uv run python -c "import main; main.download_jgrants()"
+      - run: uv run python -m ci.build
         env:
           FDL_WORKING: ${{ github.workspace }}/.fdl/work.sqlite
       - run: uv run dbt build --profiles-dir ci
