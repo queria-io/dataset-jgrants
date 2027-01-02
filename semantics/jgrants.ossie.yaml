@@ -1,0 +1,61 @@
+version: 0.3.0.dev0
+name: jgrants
+datasets:
+- name: subsidy__subsidies
+  source:
+    kind: table
+    identifier:
+    - subsidy
+    - subsidies
+  fields:
+  - name: src_subsidy_max_limit
+    expression:
+      sql: '"subsidy_max_limit"'
+  - name: use_purposes
+    expression:
+      sql: '"use_purposes"'
+    dimension:
+      is_time: false
+  - name: industries
+    expression:
+      sql: '"industries"'
+    dimension:
+      is_time: false
+  - name: target_number_of_employees
+    expression:
+      sql: '"target_number_of_employees"'
+    dimension:
+      is_time: false
+  - name: grant_type
+    expression:
+      sql: '"grant_type"'
+    dimension:
+      is_time: false
+  metrics:
+  - name: subsidy_max_limit
+    expression:
+      sql: max(src_subsidy_max_limit)
+- name: subsidy__conditions
+  source:
+    kind: table
+    identifier:
+    - subsidy
+    - conditions
+  fields:
+  - name: industry_codes
+    expression:
+      sql: '"industry_codes"'
+    dimension:
+      is_time: false
+- name: subsidy__round_areas
+  source:
+    kind: table
+    identifier:
+    - subsidy
+    - round_areas
+  fields:
+  - name: area_level
+    expression:
+      sql: '"area_level"'
+    dimension:
+      is_time: false

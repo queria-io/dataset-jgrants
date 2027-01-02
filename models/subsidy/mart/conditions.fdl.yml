@@ -67,7 +67,6 @@ columns:
     description:
       ja: 日本標準産業分類の大分類コード（A〜T）の配列
       en: Array of Japan Standard Industrial Classification major group codes (A to T)
-    dimension: categorical
   - name: employees_max
     title:
       ja: 従業員数の上限

@@ -53,7 +53,6 @@ columns:
   description:
     ja: national（全国）、prefecture（都道府県）、region（地方）、overseas（海外）
     en: national (whole country), prefecture, region, overseas
-  dimension: categorical
 - name: prefecture_code
   title:
     ja: 都道府県コード

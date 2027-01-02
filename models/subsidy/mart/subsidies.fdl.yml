@@ -69,7 +69,6 @@ columns:
     description:
       ja: Jグランツの検索区分（設備整備・IT導入をしたい など）の配列。15 種類
       en: Array of jGrants search categories (such as "設備整備・IT導入をしたい" (want to invest in equipment or introduce IT)). 15 types
-    dimension: categorical
   - name: industries
     title:
       ja: 業種
@@ -77,7 +76,6 @@ columns:
     description:
       ja: Jグランツの検索区分の配列。20 種類
       en: Array of jGrants search categories. 20 types
-    dimension: categorical
   - name: target_number_of_employees
     title:
       ja: 対象の従業員数
@@ -85,7 +83,6 @@ columns:
     description:
       ja: 従業員数の制約なし・300名以下 など
       en: No limit on number of employees, 300 or fewer, etc.
-    dimension: categorical
   - name: subsidy_rate
     title:
       ja: 補助率
@@ -118,7 +115,6 @@ columns:
     description:
       ja: 一般・一般型 など
       en: '"一般" (general), "一般型" (general type), etc.'
-    dimension: categorical
   - name: program_name
     title:
       ja: 事業名
@@ -149,5 +145,3 @@ columns:
     description:
       ja: この行の詳細を Jグランツから取得した日時
       en: Date and time the details of this row were obtained from jGrants
-metrics:
-  - {name: subsidy_max_limit, agg: max, expr: subsidy_max_limit}
